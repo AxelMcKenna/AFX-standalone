@@ -1,0 +1,23 @@
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  deck:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    # The Debian release that Raspberry Pi OS is built on.
+    container: debian:trixie
+    timeout-minutes: 20
+    steps:
+      - run: apt-get update && apt-get install -y git ca-certificates build-essential cmake ninja-build pkg-config libsdl3-dev libjack-jackd2-dev libasound2-dev libfreetype-dev libfontconfig-dev jackd2 jack-example-tools
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - run: cmake -S . -B build/app -G Ninja
+      - run: cmake --build build/app
+      - run: ctest --test-dir build/app -j3 --output-on-failure

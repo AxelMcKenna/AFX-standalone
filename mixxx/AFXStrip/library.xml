@@ -1,0 +1,23 @@
+<Template>
+  <WidgetGroup>
+    <!-- afx-deck's own panel covers this until BROWSE is turned. Its right side,
+         from 1074, stays covered, so the library ends there. -->
+    <Layout>horizontal</Layout><Size>1280f,380f</Size>
+    <Children>
+      <WidgetGroup>
+        <Layout>vertical</Layout><Size>250f,380f</Size>
+        <Children><SearchBox/><LibrarySidebar/></Children>
+      </WidgetGroup>
+      <WidgetGroup>
+        <Layout>vertical</Layout><Size>824f,380f</Size>
+        <Children>
+          <Library>
+            <ShowButtonText>false</ShowButtonText>
+            <TrackTableBackgroundColorOpacity>0.2</TrackTableBackgroundColorOpacity>
+          </Library>
+        </Children>
+      </WidgetGroup>
+      <WidgetGroup><Size>206f,380f</Size></WidgetGroup>
+    </Children>
+  </WidgetGroup>
+</Template>
