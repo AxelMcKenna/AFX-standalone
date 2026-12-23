@@ -4,14 +4,15 @@ A self-contained effects unit for the DDJ-FLX4: a Raspberry Pi 4 Model B and a 7
 
 ![Exploded view](docs/assets/exploded.jpg)
 
-**Status: feasibility.** There is no app yet, and nothing here has run on a real Pi, FLX4 or touchscreen. The [Pi probe](docs/pi-probe.md) comes first, because it decides whether the design works.
+**Status: first prototype.** The [deck](docs/deck.md) runs on desktop Linux with real Mixxx. Nothing here has run on a real Pi, FLX4 or touchscreen yet. The [Pi probe](docs/pi-probe.md) decides whether a Pi 4 is fast enough.
 
 | Path | Contents |
 | --- | --- |
-| [`docs/pi-probe.md`](docs/pi-probe.md), `pi/` | Audio and touch checks to run on the Pi |
+| [`docs/deck.md`](docs/deck.md), `app/`, `pi/deck.sh` | The deck: setup, use and code |
+| [`docs/pi-probe.md`](docs/pi-probe.md), `pi/probe.sh` | Audio and touch checks to run on the Pi |
 | [`docs/design.md`](docs/design.md) | Screen layout, waveforms and open questions |
 | `case/` | Case for a first test print, screen artwork and render script |
-| `mixxx/AFXStrip` | Mixxx skin that shows only the two waveforms |
+| `mixxx/AFXStrip` | Mixxx skin: two waveforms above the library |
 | `engine/` | The engine, pinned as a submodule |
 
 ```sh

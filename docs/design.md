@@ -1,6 +1,6 @@
 # Design
 
-The renders show intent, not a finished product.
+The renders show intent, not a finished product. The [deck](deck.md) page shows the real app.
 
 ![Assembled](assets/complete.jpg)
 
@@ -39,7 +39,7 @@ Bass Kill does overlap with the two LOW knobs. It stays because it cuts both dec
 
 Tap to take the bass out of the master, tap again to bring it back. It replaces the full isolator panel, because the FLX4 already has LOW, MID and HI on each deck. The engine still has Cut/Add, Trans/Roll and Gate/Drive; this screen just does not show them.
 
-The app should set Isolate mode 0, Low to -1, the low minimum to full kill and Isolate on. Measured with the pinned engine:
+The app sets Isolate mode 0, Low to -1, the low minimum to full kill and Isolate on. Measured with the pinned engine:
 
 | Frequency | Change |
 | --- | --- |
@@ -53,9 +53,9 @@ The app should set Isolate mode 0, Low to -1, the low minimum to full kill and I
 
 ## Waveforms
 
-Mixxx draws them. `mixxx/AFXStrip` is an original skin with two waveforms and nothing else. To try it, copy it to `~/.mixxx/skins/` and pick it in Mixxx's preferences.
+Mixxx draws them. `mixxx/AFXStrip` is an original skin with two waveforms on top and the library underneath. Our panel covers the library until BROWSE is turned.
 
-Tested with unmodified Mixxx 2.4.0 on x86 Linux: two tracks scrolling with beat grids in a 1280 x 340 window, with audio reaching the engine. Not tested: a Pi, Mixxx 2.5, or the strip beside our own screen.
+Tested with unmodified Mixxx 2.4.0 on x86 Linux, with our panel under the waveforms. Not tested: a Pi, or Mixxx 2.5.
 
 ## Case
 
@@ -111,4 +111,4 @@ python case/studio.py -- case/build complete exploded
 
 ## Open questions
 
-1. **Library view.** The waveform skin has no library. Turning BROWSE needs to bring up a full Mixxx view and then go back, which has not been tried.
+1. **BROWSE.** The library opens when the FLX4 sends its BROWSE message. That uses the message listed in Mixxx's own mapping and has not been tried with a real FLX4.

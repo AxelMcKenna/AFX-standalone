@@ -2,7 +2,7 @@
 <skin>
   <manifest>
     <title>AFXStrip</title><author>AFX</author><version>0.1</version>
-    <description>Two waveforms for a 1280 x 340 strip</description><language>en</language>
+    <description>Two waveforms above the library, for a 1280 x 720 screen under afx-deck</description><language>en</language>
     <attributes>
       <attribute config_key="[App],num_decks">2</attribute>
       <attribute config_key="[App],num_samplers">0</attribute>
@@ -10,12 +10,18 @@
     </attributes>
   </manifest>
   <ObjectName>Mixxx</ObjectName>
-  <Style>QMenuBar { max-height: 0px; } #Mixxx, QWidget { background-color: #151517; color: #e2eaf0; } WTrackProperty, WNumberRate, WNumberPos, WLabel { font: bold 13px Inter; }</Style>
-  <MinimumSize>640,68</MinimumSize>
+  <Style>QMenuBar { max-height: 0px; } #Mixxx, QWidget { background-color: #151517; color: #e2eaf0; } QTableView, QTreeView, WSearchLineEdit, QHeaderView::section { background-color: #141517; alternate-background-color: #1d1e21; color: #f0f0ee; border: 0; font: 15px Inter; selection-background-color: #4e5158; selection-color: #ffffff; } WSearchLineEdit { background-color: #2a2c30; min-height: 40px; } QScrollBar { background: #141517; width: 14px; } QScrollBar::handle { background: #4e5158; border-radius: 5px; } QScrollBar::add-line, QScrollBar::sub-line { height: 0; width: 0; } WTrackProperty, WNumberRate, WNumberPos, WLabel { font: bold 13px Inter; }</Style>
+  <MinimumSize>1280,720</MinimumSize>
   <SizePolicy>me,me</SizePolicy>
   <Layout>vertical</Layout>
   <Children>
-    <Template src="skin:deck.xml"><SetVariable name="n">1</SetVariable></Template>
-    <Template src="skin:deck.xml"><SetVariable name="n">2</SetVariable></Template>
+    <WidgetGroup>
+      <Layout>vertical</Layout><Size>1280f,340f</Size>
+      <Children>
+        <Template src="skin:deck.xml"><SetVariable name="n">1</SetVariable></Template>
+        <Template src="skin:deck.xml"><SetVariable name="n">2</SetVariable></Template>
+      </Children>
+    </WidgetGroup>
+    <Template src="skin:library.xml"/>
   </Children>
 </skin>
