@@ -1,7 +1,7 @@
 """Draw the proposed screen, used as artwork in the renders. Not the app.
 
-Colour carries meaning: white = selected, yellow = changing the sound now.
-Everything else is neutral, so the RGB waves are the only other colour.
+Every button is graphite. A lit one is a lighter graphite with a bar under its name:
+white = selected, yellow = changing the sound now. The RGB waves are the only other colour.
 """
 import math
 import random
@@ -10,7 +10,8 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 
 K = 2
-BG, CARD, KEY, WELL = (9, 9, 10), (21, 21, 23), (38, 38, 41), (30, 30, 33)
+BG, CARD, KEY, WELL = (9, 9, 10), (20, 21, 23), (42, 44, 48), (29, 30, 33)
+LIT = (78, 81, 88)
 INK, DIM, LIVE, RED = (240, 240, 238), (146, 146, 152), (255, 208, 40), (255, 70, 60)
 im = Image.new("RGB", (1280 * K, 720 * K), BG)
 d = ImageDraw.Draw(im)
@@ -26,23 +27,20 @@ def box(x, y, w, h, c, r=6):
 
 
 def key(x, y, w, h, s, state="", size=15):
-    fill = {"": KEY, "sel": INK, "live": LIVE}[state]
-    ink = BG if state else INK
-    box(x, y, w, h, fill)
+    box(x, y, w, h, LIT if state else KEY)
     lines = s.split("\n")
     for i, l in enumerate(lines):
-        text(x + w / 2, y + h / 2 + (i - (len(lines) - 1) / 2) * (size + 3), l, size, ink)
-    if state:  # A bar as well, so state never depends on colour alone.
-        box(x + w / 2 - 12, y + h - 11, 24, 4, ink, 2)
+        text(x + w / 2, y + h / 2 + (i - (len(lines) - 1) / 2) * (size + 3), l, size, INK)
+    if state:
+        box(x + w / 2 - 16, y + h - 12, 32, 5, LIVE if state == "live" else INK, 2)
 
 
-def slider(x, y, w, h, v, name, main=False):
-    fill, ink = (LIVE, BG) if main else ((92, 78, 28), INK)
+def slider(x, y, w, h, v, name):
     box(x, y, w, h, WELL)
-    box(x, y, w * v, h, fill)
-    box(x + w * v - 8, y + 12, 3, h - 24, ink, 1)
-    text(x + 14, y + 21, name, 14, ink, "lm")
-    text(x + 14, y + h - 23, str(round(v * 100)), 24, ink, "lm", "Bold")
+    box(x, y, w * v, h, LIT)
+    box(x + w * v - 9, y + 12, 4, h - 24, LIVE, 2)
+    text(x + 14, y + 21, name, 14, INK, "lm")
+    text(x + 14, y + h - 23, str(round(v * 100)), 24, INK, "lm", "Bold")
 
 
 def header(x, y, s, note="", c=DIM):
@@ -119,7 +117,7 @@ header(106, 362, "SCENE", "ECHO  ON", LIVE)
 names = ["BPF\nECHO", "ECHO", "NOISE", "SPIRAL\nUP", "REVERB\nUP", "HPF\nECHO", "LPF\nECHO", "CRUSH\nECHO", "SPIRAL\nDOWN", "REVERB\nDOWN"]
 for i, n in enumerate(names):
     key(100 + i % 5 * 101, 378 + i // 5 * 83, 98, 80, n, "live" if i == 1 else "")
-slider(613, 378, 361, 80, 0.72, "DEPTH", True)
+slider(613, 378, 361, 80, 0.72, "DEPTH")
 slider(613, 461, 179, 80, 0.5, "SUB 1")
 slider(795, 461, 179, 80, 0.62, "SUB 2")
 
@@ -134,11 +132,11 @@ for i, n in enumerate(["KICK", "SNARE", "CLAP", "HI-HAT"]):
 box(424, 560, 552, 156, WELL)
 for i, n in enumerate(["1/16", "1/8", "1/4", "1/2", "3/4", "1", "2", "4"]):
     if i == 3:
-        box(424 + i * 69, 560, 69, 156, LIVE)
-        box(424 + i * 69 + 22, 705, 24, 4, BG, 2)
+        box(424 + i * 69, 560, 69, 156, LIT)
+        box(458.5 + i * 69 - 16, 704, 32, 5, LIVE, 2)
     elif i not in (0, 4):
         box(424 + i * 69 - 1, 584, 2, 108, (62, 62, 67), 1)
-    text(458.5 + i * 69, 638, n, 20, BG if i == 3 else INK, w="Bold")
+    text(458.5 + i * 69, 638, n, 20, INK, w="Bold")
 key(984, 560, 76, 156, "HOLD", "sel", 14)
 key(1063, 560, 76, 76.5, "BANK", size=13)
 key(1063, 639.5, 76, 76.5, "OVER\nDUB", size=13)
@@ -150,7 +148,7 @@ box(1160, 461, 112, 251, WELL)
 for i in range(4):
     box(1206, 562 + i * 34, 20, 3, (74, 74, 80), 1)
 text(1216, 696, "PULL", 13, DIM)
-box(1160, 461, 112, 80, (92, 92, 98))
+box(1160, 461, 112, 80, LIT)
 for i in range(3):
     box(1194, 491 + i * 9, 44, 3, INK, 1)
 im.save(sys.argv[1])

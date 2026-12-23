@@ -16,8 +16,8 @@ A concept. The renders show intent, not a finished product.
 | Bass Kill | One large button for the most-used isolator move |
 | X-Pad and Release | Along the edges your hands rest on |
 
-- **White** means selected. **Yellow** means it is changing the sound now. Both also carry a bar, so state never depends on colour alone.
-- Everything else is neutral grey, so the RGB waves are the only other colour: red for bass, green for mids, blue for highs.
+- Every button is graphite. One that is on turns a lighter graphite and shows a bar: **white** for selected, **yellow** for changing the sound now.
+- With no coloured buttons, the RGB waves stand out: red for bass, green for mids, blue for highs.
 - Touch targets are about 75 px (9 mm) or larger.
 - Tap, Quantize and Nudge open from the Tempo tile.
 
