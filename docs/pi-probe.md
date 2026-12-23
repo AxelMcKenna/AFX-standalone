@@ -1,6 +1,6 @@
 # Pi probe
 
-These tools find out whether the design can work on the Pi. Nothing here has run on a real Pi, FLX4 or touchscreen yet.
+These tools find out whether the design can work on a Raspberry Pi 4 Model B. Nothing here has run on a real Pi, FLX4 or touchscreen yet.
 
 ## What is being tested
 

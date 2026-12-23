@@ -1,6 +1,6 @@
 # Design
 
-A concept. The renders show intent, not a finished product.
+The renders show intent, not a finished product.
 
 ![Assembled](assets/complete.jpg)
 
@@ -59,14 +59,44 @@ Tested with unmodified Mixxx 2.4.0 on x86 Linux: two tracks scrolling with beat 
 
 ## Case
 
-`case/enclosure.scad` holds the dimensions. Its `hit_*` parts check that the main parts do not collide. `hit_lid` and `hit_parts` come out empty. `hit_base` comes out as four flat discs with no volume, where the Pi rests on its posts.
+Drawn for a Raspberry Pi 4 Model B and the 7" Touch Display 2, using Raspberry Pi's own drawing of the board and 3D model of the display. This is a first test print: nothing has been printed or fitted yet.
 
-Do not print it yet:
+| Print | How | Size |
+| --- | --- | --- |
+| `bracket`, twice | Flat | 38 x 80 x 3 mm |
+| `lid` | Face down, as exported | 212 x 140 x 12 mm |
+| `base` | Floor down | 212 x 137 x 61 mm |
 
-- Screen and cooler sizes are published figures. The Pi's port positions still need checking against the official drawing.
-- The cooler's fan sits 3 to 6 mm below the screen, which may restrict its air.
-- The display cable, its power lead and plug clearances are not modelled.
-- The screen is held by tabs and the lid. Its real mounting holes are not used yet.
+Use PETG, 0.2 mm layers and three walls, with no supports. The bed has to be at least 220 x 220 mm.
+
+**Print the brackets and lid first.** Fit the screen to them before spending time on the base. Raspberry Pi says its display dimensions are approximate.
+
+You also need:
+
+- 12 M2.5 x 6 mm screws: four for the Pi, four for the display, four from the brackets to the lid.
+- 4 M3 x 10 mm screws for the lid.
+- A 5 V, 40 x 40 x 10 mm fan with 4 M3 x 16 mm screws and nuts, and a stick-on heatsink up to 15 mm tall.
+- Four 12 mm stick-on feet. The air comes in through the floor, so do not leave them off.
+
+**Do not use longer screws in the display.** Through the 3 mm bracket, an M2.5 x 6 screw goes in 3 mm. At 3.5 mm it reaches the back of the panel.
+
+To assemble:
+
+1. Lay the lid face down and the display face down in it, with its ribbon socket on the same side as the Pi's USB ports once the lid is turned over.
+2. Screw the brackets to the display, then to the lid posts, with the recessed holes facing you.
+3. Fix the fan to the rear wall, blowing out.
+4. Lower the Pi in about 10 mm to the right and forward, then slide it left and back onto its posts.
+5. Connect the ribbon, the display power lead and the fan, then close the lid.
+
+`case/check.sh` checks for collisions, plug clearance, that the Pi can be fitted, and at least 8 mm of height between the Pi and the screen.
+
+What only the print can answer:
+
+- **The ribbon.** The two sockets line up side to side but are 37 mm apart front to back. There is room for the ribbon to curve across, but its length is not published.
+- **Cooling.** The airflow has not been tested.
+- **Screw holes.** They are sized for screws to cut their own thread, which depends on the printer.
+
+The headphone jack has no opening, because sound goes through the FLX4. The SD card can only be reached with the lid off.
 
 To render, install OpenSCAD, the Inter font (`fonts-inter` on Debian), and `bpy` 5.3 and Pillow for Python. Then, from the top of the repository:
 
@@ -74,6 +104,7 @@ To render, install OpenSCAD, the Inter font (`fonts-inter` on Debian), and `bpy`
 mkdir -p case/build
 openscad -D 'part="base"' -o case/build/base.stl case/enclosure.scad
 openscad -D 'part="lid"' -o case/build/lid.stl case/enclosure.scad
+openscad -D 'part="bracket"' -o case/build/bracket.stl case/enclosure.scad
 python case/screen.py case/build/screen.png
 python case/studio.py -- case/build complete exploded
 ```
