@@ -36,9 +36,9 @@ scene.world.use_nodes = True
 world = scene.world.node_tree.nodes.get("Background")
 world.inputs[0].default_value = (0.48, 0.59, 0.78, 1)
 
-W, S, TILT, FRONT = 212, 140, 12, 28
+W, S, TILT, FRONT = 212, 140, 12, 32
 D = S * cos(radians(TILT))
-PI0, PI_Z, PCB = (90.7, D - 3.6), 6.4, 1.4
+PI0, PI_Z, PCB = (90.7, D - 5.3), 6.4, 1.4
 
 
 def mat(name, rgb, rough=0.42, metal=0, emit=0):
@@ -157,7 +157,7 @@ for x in (16, W - 16):
 group = "base"
 stl("base", black)
 
-# Raspberry Pi 5, in its own drawing coordinates.
+# Raspberry Pi 4 Model B, in its own drawing coordinates.
 group, frame = "pi", BOARD
 box(0, 0, 0, 85, 56, PCB, green, 0.3)
 for x in (3.5, 61.5):
@@ -166,68 +166,83 @@ for x in (3.5, 61.5):
         cyl(x, y, PCB + 0.08, 4.6, 1.7, metal, 0.3)
         cyl(x, y, PCB + 1.75, 2.1, 0.06, dark, n=6)
 z = PCB
-box(6.7, -1.2, z, 9, 7.4, 3.3, metal, 0.8)
-box(7.6, -1.3, z + 0.7, 7.2, 0.3, 1.9, dark, 0.1)
-for x in (25.8, 39.2):
-    box(x - 3.3, -1.2, z, 6.6, 7.6, 3.2, metal, 0.4)
-    box(x - 2.6, -1.3, z + 0.8, 5.2, 0.3, 1.7, dark, 0.1)
-box(66.7, 2.2, z, 21.3, 16, 13.5, metal, 0.35)
-box(87.9, 4.2, z + 2, 0.2, 12, 8.5, dark, 0.03)
-for y, tongue in ((29.1, blue), (47, chip)):
-    box(70.5, y - 6.6, z, 17.5, 13.2, 16, metal, 0.35)
+box(6.7, -1.3, z, 9, 7.4, 3.2, metal, 0.8)
+box(7.6, -1.4, z + 0.7, 7.2, 0.3, 1.8, dark, 0.1)
+for x in (26, 39.5):
+    box(x - 3.3, -1.4, z, 6.6, 7.6, 3, metal, 0.4)
+    box(x - 2.6, -1.5, z + 0.7, 5.2, 0.3, 1.6, dark, 0.1)
+box(50.5, 0, z, 7, 12.5, 6, rubber, 0.3)
+box(66.6, 37.8, z, 21.3, 15.9, 13.5, metal, 0.35)
+box(87.8, 39.8, z + 2, 0.2, 12, 8.5, dark, 0.03)
+for y, tongue in ((9, chip), (27, blue)):
+    box(70.4, y - 6.6, z, 17.5, 13.2, 16, metal, 0.35)
     for level in (1.7, 9.1):
-        box(87.9, y - 5.9, z + level, 0.2, 11.8, 5.2, dark, 0.03)
-        box(87.9, y - 5.2, z + level + 2.7, 0.4, 10.4, 1.4, tongue, 0.05)
+        box(87.8, y - 5.9, z + level, 0.2, 11.8, 5.2, dark, 0.03)
+        box(87.8, y - 5.2, z + level + 2.7, 0.4, 10.4, 1.4, tongue, 0.05)
 box(7.1, 49.9, z, 50.8, 5.1, 2.5, rubber, 0.2)
 for i in range(20):
     for j in range(2):
         box(8.05 + 2.54 * i, 50.9 + 2.54 * j, z + 2.5, 0.64, 0.64, 6, gold)
-for x in (46.6, 53.2):  # display and camera connectors
-    box(x - 1.6, 0.8, z, 3.2, 5.4, 2.4, rubber, 0.15)
-box(0.6, 20, z, 3.2, 12, 4.2, white, 0.2)
-
-# Main packages, simplified. All sit under the cooler, below 1.5 mm.
-box(28, 18, z, 17, 17, 1.3, metal, 0.2)
-box(12, 20, z, 12.4, 15, 1, chip, 0.1)
-box(50, 17, z, 12, 12, 1, chip, 0.1)
-box(8, 38, z, 11, 10, 1.4, metal, 0.2)
-box(27, 40, z, 6, 6, 0.9, chip, 0.1)
+box(1.5, 17, z, 3.9, 22.3, 5.5, white, 0.2)  # display connector
+box(45, 0.5, z, 3.9, 22.3, 5.5, white, 0.2)  # camera connector
+box(6.6, 36.3, z, 10.8, 12.8, 1.4, metal, 0.2)
+box(21.7, 25, z, 15, 15, 2.4, metal, 0.2)
+box(39, 25, z, 11.5, 15, 1, chip, 0.1)
+box(55.5, 20, z, 8, 8, 1, chip, 0.1)
+box(55.5, 35, z, 6, 6, 1, chip, 0.1)
+box(7.4, 9.7, z, 5, 5, 0.9, chip, 0.1)
 for i in range(9):
-    box(23 + 4.1 * i, 10.5, z, 1.7, 0.9, 0.7, gold)
-    box(37 + 3.1 * i, 44 - i % 2 * 3, z, 1.7, 0.9, 0.7, chip)
+    box(20 + 3.1 * i, 11 + i % 2 * 3, z, 1.7, 0.9, 0.7, gold)
 
-group = "cooler"
-z = PCB + 1.5
-box(5, 6.9, z, 63.5, 42.5, 2.2, alu, 0.4)
-for i in range(17):  # fins stop short of the blower
-    box(6, 8.2 + 2.45 * i, z + 2.2, 28, 0.9, 10.2, alu)
-box(35.5, 7.6, z + 2.2, 32, 41, 1, alu)
-box(36, 8, z + 3.2, 31.5, 40, 9.8, chip, 1.6)
-cyl(51.7, 28, z + 13.02, 27, 0.12, dark)
-for i in range(11):
-    a = 2 * pi * i / 11
-    turn = Matrix.Rotation(a + 0.75, 4, "Z")
-    data = box(0, 0, 0, 7.4, 0.7, 0.45, rubber).data
+# Stick-on heatsink, and a 40 mm fan on the rear wall.
+box(21.7, 25, z + 2.4, 15, 15, 1.5, alu, 0.1)
+for i in range(6):
+    box(21.7 + 2.76 * i, 25, z + 3.9, 1.2, 15, 8.5, alu)
+group = "fan"
+frame = Matrix.Translation((125, D - 2.4, 24.4)) @ Matrix.Rotation(pi / 2, 4, "X")
+for x, y, w, h in ((-20, -20, 40, 1.4), (-20, 18.6, 40, 1.4), (-20, -20, 1.4, 40), (18.6, -20, 1.4, 40)):
+    box(x, y, 0, w, h, 10, chip, 0.3)
+for x in (-16, 16):
+    for y in (-16, 16):
+        cyl(x, y, 0, 7.6, 10, chip)
+cyl(0, 0, 0.6, 16, 9, chip, 0.4)
+for i in range(7):
+    a = 2 * pi * i / 7
+    turn = Matrix.Rotation(a, 4, "Z") @ Matrix.Rotation(0.7, 4, "X")
+    data = box(0, -4, 0, 10.5, 8, 0.9, chip).data
     o, _ = groups[group].pop()
     bpy.data.objects.remove(o)
-    add(data, rubber, 51.7 + 9.4 * cos(a), 28 + 9.4 * sin(a), z + 13.35, turn)
-cyl(51.7, 28, z + 13.1, 12, 0.6, chip, 0.2)
+    add(data, chip, 7.5 * cos(a), 7.5 * sin(a), 5, turn)
+
+group = "bracket"
+for x, turn in ((6.8, 0), (W - 6.8, pi)):
+    frame = SLOPE @ Matrix.Translation((x, S / 2, -12.76)) @ Matrix.Rotation(turn, 4, "Z")
+    stl("bracket", black)
 
 group, frame = "display", SLOPE
 x0, y0 = (W - 189.32) / 2, (S - 120.24) / 2
-box(x0, y0, -1.6, 189.32, 120.24, 1.6, glass, 0.35)
-box(x0 + 5, y0 + 5, -7, 179.32, 110.24, 5.4, metal, 0.8)
-box(x0 + 24, y0 + 20, -15, 141, 80, 8, chip, 0.8)
+box(x0, y0, -1, 189.32, 120.24, 0.7, glass, 0.2)
+box(W / 2 - 87.3, S / 2 - 49.9, -6.27, 168.6, 99.8, 5.2, metal, 0.8)
+box(W / 2 - 59, S / 2 - 16.4, -8.3, 98, 32.7, 2, chip, 0.3)
+box(W / 2 - 21, S / 2 - 10.7, -9, 8.9, 21.4, 2.7, white, 0.2)
+for x in (-37.8, 20.2):
+    for y in (-24.5, 24.5):
+        cyl(W / 2 + x, S / 2 + y, -15.2, 5, 9, gold)
+for x in (-70, 70):
+    for y in (-35.36, 35.36):
+        box(W / 2 + x - 4.3, S / 2 + y - 7.5, -9.76, 8.6, 15, 3.6, metal, 0.6)
 aw, ah = 154.56, 86.94
 data = bpy.data.meshes.new("Screen")
 data.from_pydata([(-aw / 2, -ah / 2, 0), (aw / 2, -ah / 2, 0), (aw / 2, ah / 2, 0), (-aw / 2, ah / 2, 0)], [], [(0, 1, 2, 3)])
 layer = data.uv_layers.new()
 for i, p in enumerate([(0, 0), (1, 0), (1, 1), (0, 1)]):
     layer.data[i].uv = p
-add(data, lit, W / 2, S / 2, 0.03)
+add(data, lit, W / 2, S / 2, -0.28)
 
 group = "lid"
+frame = SLOPE @ Matrix.Translation((0, S, 2.6)) @ Matrix.Rotation(pi, 4, "X")  # exported face down
 stl("lid", top)
+frame = SLOPE
 box(14, 128.6, 2.6, 1.6, 6, 0.12, accent, 0.04)
 label(18, 131.5, 2.68, "AFX-STANDALONE", 6.2, white)
 label(W - 14, 131.5, 2.68, "STEREO EFFECTS", 4.2, mat("Caption", (0.42, 0.44, 0.47)), "RIGHT")
@@ -269,5 +284,5 @@ def render(name, lift, center, eye, width, size, ambient, samples):
 if "complete" in args:
     render("complete", {}, (106, 68, 22), (-190, -400, 430), 335, (2400, 1500), 0.55, 64)
 if "exploded" in args:
-    lift = dict(feet=-30, pi=104, cooler=146, display=208, lid=332, screws=368)
+    lift = dict(feet=-30, fan=60, pi=104, bracket=168, display=214, lid=332, screws=368)
     render("exploded", dict(floor=-30, **lift), (106, 68, 207), (-190, -430, 300), 565, (1800, 2600), 1.15, 64)

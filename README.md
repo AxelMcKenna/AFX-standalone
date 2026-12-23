@@ -1,6 +1,6 @@
 # AFX Standalone
 
-A self-contained effects unit for the DDJ-FLX4: a Raspberry Pi 5 and a 7" touchscreen running Mixxx and the [AFX engine](https://github.com/AxelMcKenna/afx-engine). No laptop.
+A self-contained effects unit for the DDJ-FLX4: a Raspberry Pi 4 Model B and a 7" touchscreen running Mixxx and the [AFX engine](https://github.com/AxelMcKenna/afx-engine). No laptop.
 
 ![Exploded view](docs/assets/exploded.jpg)
 
@@ -10,7 +10,7 @@ A self-contained effects unit for the DDJ-FLX4: a Raspberry Pi 5 and a 7" touchs
 | --- | --- |
 | [`docs/pi-probe.md`](docs/pi-probe.md), `pi/` | Audio and touch checks to run on the Pi |
 | [`docs/design.md`](docs/design.md) | Screen layout, waveforms and open questions |
-| `case/` | Concept case, screen artwork and render script |
+| `case/` | Case for a first test print, screen artwork and render script |
 | `mixxx/AFXStrip` | Mixxx skin that shows only the two waveforms |
 | `engine/` | The engine, pinned as a submodule |
 
