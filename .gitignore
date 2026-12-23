@@ -1,0 +1,5 @@
+build*/
+case/build/
+__pycache__/
+*.stl
+.DS_Store

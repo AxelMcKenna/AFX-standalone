@@ -1,0 +1,21 @@
+<!DOCTYPE skin>
+<skin>
+  <manifest>
+    <title>AFXStrip</title><author>AFX</author><version>0.1</version>
+    <description>Two waveforms for a 1188 x 256 strip</description><language>en</language>
+    <attributes>
+      <attribute config_key="[App],num_decks">2</attribute>
+      <attribute config_key="[App],num_samplers">0</attribute>
+      <attribute config_key="[App],num_preview_decks">0</attribute>
+    </attributes>
+  </manifest>
+  <ObjectName>Mixxx</ObjectName>
+  <Style>QMenuBar { max-height: 0px; } #Mixxx, QWidget { background-color: #151517; color: #e2eaf0; } WTrackProperty, WNumberRate, WNumberPos, WLabel { font: bold 13px Inter; }</Style>
+  <MinimumSize>640,68</MinimumSize>
+  <SizePolicy>me,me</SizePolicy>
+  <Layout>vertical</Layout>
+  <Children>
+    <Template src="skin:deck.xml"><SetVariable name="n">1</SetVariable></Template>
+    <Template src="skin:deck.xml"><SetVariable name="n">2</SetVariable></Template>
+  </Children>
+</skin>

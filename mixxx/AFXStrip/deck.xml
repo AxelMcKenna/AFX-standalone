@@ -1,0 +1,23 @@
+<Template>
+  <WidgetGroup>
+    <Layout>horizontal</Layout><SizePolicy>me,me</SizePolicy>
+    <Children>
+      <WidgetGroup>
+        <Layout>vertical</Layout><Size>160f,0me</Size>
+        <Children>
+          <TrackProperty><Property>title</Property><Channel><Variable name="n"/></Channel><Size>160f,18f</Size></TrackProperty>
+          <NumberBpm><Channel><Variable name="n"/></Channel><Size>160f,18f</Size><NumberOfDigits>1</NumberOfDigits>
+            <Connection><ConfigKey>[Channel<Variable name="n"/>],visual_bpm</ConfigKey></Connection></NumberBpm>
+          <NumberPos><Channel><Variable name="n"/></Channel><Size>160f,18f</Size></NumberPos>
+        </Children>
+      </WidgetGroup>
+      <Visual>
+        <Channel><Variable name="n"/></Channel><Size>200e,30me</Size>
+        <BgColor>#151517</BgColor><SignalColor>#F0F0EE</SignalColor>
+        <SignalLowColor>#F03C46</SignalLowColor><SignalMidColor>#34DC78</SignalMidColor><SignalHighColor>#5A8CFF</SignalHighColor>
+        <BeatColor>#96A5B2</BeatColor><PlayPosColor>#F0F0EE</PlayPosColor><AxesColor>#2B3848</AxesColor><EndOfTrackColor>#FF5A3C</EndOfTrackColor>
+        <DefaultMark><Align>top</Align><Color>#FF9248</Color><TextColor>#0A0E14</TextColor><Text>%1</Text></DefaultMark>
+      </Visual>
+    </Children>
+  </WidgetGroup>
+</Template>

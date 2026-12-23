@@ -1,0 +1,4 @@
+[submodule "engine"]
+	path = engine
+	url = ../afx-engine.git
+	branch = main
