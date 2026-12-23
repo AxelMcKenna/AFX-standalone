@@ -2,7 +2,7 @@
 <skin>
   <manifest>
     <title>AFXStrip</title><author>AFX</author><version>0.1</version>
-    <description>Two waveforms for a 1188 x 256 strip</description><language>en</language>
+    <description>Two waveforms for a 1192 x 340 strip</description><language>en</language>
     <attributes>
       <attribute config_key="[App],num_decks">2</attribute>
       <attribute config_key="[App],num_samplers">0</attribute>

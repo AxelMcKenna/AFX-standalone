@@ -45,15 +45,6 @@ def slider(x, y, w, h, v, name, main=False):
     text(x + 14, y + h - 23, str(round(v * 100)), 24, ink, "lm", "Bold")
 
 
-def fader(x, y, w, h, v, name):
-    box(x, y, w, h, WELL)
-    mid, at = y + h / 2 + 8, y + 36 + (h - 56) * (1 - v)
-    d.rectangle([(x + 22) * K, min(mid, at) * K, (x + w - 22) * K, max(mid, at) * K], fill=(84, 84, 90))
-    d.rectangle([(x + 10) * K, mid * K - 1, (x + w - 10) * K, mid * K], fill=(110, 110, 116))
-    box(x + 10, at - 7, w - 20, 14, INK, 4)
-    text(x + w / 2, y + 17, name, 14)
-
-
 def header(x, y, s, note="", c=DIM):
     text(x, y, s, 13, DIM, "lm", "Bold")
     if note:
@@ -97,8 +88,8 @@ def deck(y, h, n, title, artist, remain, bpm, seed, shift, plan):
     text(106, y + 22, str(n), 24, INK, "lm", "Bold")
     text(130, y + 15, title, 14, INK, "lm")
     text(130, y + 32, artist, 12, DIM, "lm", "Medium")
-    text(106, y + 70, bpm, 30, INK, "lm", "Bold")
-    text(106, y + 104, remain, 17, DIM, "lm")
+    text(106, y + 86, bpm, 34, INK, "lm", "Bold")
+    text(106, y + 126, remain, 20, DIM, "lm")
 
 
 # Rail: global controls, in the same place in every view.
@@ -119,25 +110,23 @@ key(6, 636, 78, 78, "OFF\nHOLD", size=13)
 
 A = [(1, .9, .8, .5), (1, .9, .8, .55), (1, .9, .8, .6), (.0, .35, .25, .8), (.0, .45, .4, .95), (1, .9, .85, .6)]
 B = [(1, .4, .0, .0), (1, .5, .0, .15), (1, .7, .0, .2), (1, .8, .85, .3), (1, .9, .85, .45), (1, .9, .85, .6)]
-deck(0, 127, 1, "Track A", "Artist", "-2:41", "128.0", 3, 34.4, A)
-deck(129, 127, 2, "Track B", "Artist", "-5:08", "128.0", 9, 18.4, B)
+deck(0, 169, 1, "Track A", "Artist", "-2:41", "128.0", 3, 34.4, A)
+deck(171, 169, 2, "Track B", "Artist", "-5:08", "128.0", 9, 18.4, B)
 
-# Scene: choose on top, shape underneath.
-box(92, 262, 640, 288, CARD, 10)
-header(106, 278, "SCENE", "ECHO  ON", LIVE)
+# Scene: choose on the left, shape on the right.
+box(92, 346, 890, 204, CARD, 10)
+header(106, 362, "SCENE", "ECHO  ON", LIVE)
 names = ["BPF\nECHO", "ECHO", "NOISE", "SPIRAL\nUP", "REVERB\nUP", "HPF\nECHO", "LPF\nECHO", "CRUSH\nECHO", "SPIRAL\nDOWN", "REVERB\nDOWN"]
 for i, n in enumerate(names):
-    key(100 + i % 5 * 125.5, 294 + i // 5 * 81, 122, 77, n, "live" if i == 1 else "")
-slider(100, 460, 311, 82, 0.72, "DEPTH", True)
-slider(415, 460, 153, 82, 0.5, "SUB 1")
-slider(572, 460, 152, 82, 0.62, "SUB 2")
+    key(100 + i % 5 * 101, 378 + i // 5 * 83, 98, 80, n, "live" if i == 1 else "")
+slider(613, 378, 361, 80, 0.72, "DEPTH", True)
+slider(613, 461, 179, 80, 0.5, "SUB 1")
+slider(795, 461, 179, 80, 0.62, "SUB 2")
 
-box(738, 262, 408, 288, CARD, 10)
-header(752, 278, "ISOLATE")
-for i, n in enumerate(["ISOLATE", "CUT\nADD", "TRANS\nROLL", "GATE\nDRIVE"]):
-    key(746 + i * 98.5, 294, 96, 77, n, "sel" if i == 0 else "", 14)
-for i, (n, v) in enumerate([("LOW", 0.12), ("MID", 0.5), ("HIGH", 0.72)]):
-    fader(746 + i * 131.5, 375, 129, 167, v, n)
+# Tap on, tap off. The FLX4's own LOW, MID and HI knobs cover the rest of an isolator.
+box(988, 346, 158, 204, CARD, 10)
+text(1067, 362, "MIX", 13, DIM, w="Bold")
+key(996, 378, 142, 163, "BASS\nKILL", size=22)
 
 box(92, 556, 1054, 164, CARD, 10)
 for i, n in enumerate(["KICK", "SNARE", "CLAP", "HI-HAT"]):
@@ -154,14 +143,14 @@ key(984, 560, 76, 156, "HOLD", "sel", 14)
 key(1063, 560, 76, 76.5, "BANK", size=13)
 key(1063, 639.5, 76, 76.5, "OVER\nDUB", size=13)
 
-box(1152, 262, 128, 458, CARD, 10)
-text(1216, 278, "RELEASE", 13, DIM, w="Bold")
-key(1160, 294, 112, 77, "ECHO", "sel")
-box(1160, 379, 112, 333, WELL)
-for i in range(5):
-    box(1206, 504 + i * 38, 20, 3, (74, 74, 80), 1)
+box(1152, 346, 128, 374, CARD, 10)
+text(1216, 362, "RELEASE", 13, DIM, w="Bold")
+key(1160, 378, 112, 80, "ECHO", "sel")
+box(1160, 461, 112, 251, WELL)
+for i in range(4):
+    box(1206, 562 + i * 34, 20, 3, (74, 74, 80), 1)
 text(1216, 696, "PULL", 13, DIM)
-box(1160, 379, 112, 96, (92, 92, 98))
+box(1160, 461, 112, 80, (92, 92, 98))
 for i in range(3):
-    box(1194, 417 + i * 9, 44, 3, INK, 1)
+    box(1194, 491 + i * 9, 44, 3, INK, 1)
 im.save(sys.argv[1])

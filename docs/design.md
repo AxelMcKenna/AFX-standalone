@@ -10,9 +10,10 @@ A concept. The renders show intent, not a finished product.
 
 | Area | Why it is there |
 | --- | --- |
-| Waveforms, top third | Always visible, because there is no laptop to look at |
+| Waveforms, top half | Always visible, because there is no laptop to look at |
 | Left rail | Library, bypass, tempo, meters and power stay put in every view |
-| Scene | Choose an effect on top, shape it underneath |
+| Scene | Choose an effect on the left, shape it on the right |
+| Bass Kill | One large button for the most-used isolator move |
 | X-Pad and Release | Along the edges your hands rest on |
 
 - **White** means selected. **Yellow** means it is changing the sound now. Both also carry a bar, so state never depends on colour alone.
@@ -20,11 +21,27 @@ A concept. The renders show intent, not a finished product.
 - Touch targets are about 75 px (9 mm) or larger.
 - Tap, Quantize and Nudge open from the Tempo tile.
 
+## Bass Kill
+
+Tap to take the bass out of the master, tap again to bring it back. It replaces the full isolator panel, because the FLX4 already has LOW, MID and HI on each deck. The engine still has Cut/Add, Trans/Roll and Gate/Drive; this screen just does not show them.
+
+The app should set Isolate mode 0, Low to -1, the low minimum to full kill and Isolate on. Measured with the pinned engine:
+
+| Frequency | Change |
+| --- | --- |
+| 40 Hz | -68 dB |
+| 60 Hz | -54 dB |
+| 100 Hz | -36 dB |
+| 200 Hz | -14 dB |
+| 284 Hz | -6 dB |
+| 500 Hz | -0.9 dB |
+| 1 kHz and up | 0 dB |
+
 ## Waveforms
 
 Mixxx draws them. `mixxx/AFXStrip` is an original skin with two waveforms and nothing else. To try it, copy it to `~/.mixxx/skins/` and pick it in Mixxx's preferences.
 
-Tested with unmodified Mixxx 2.4.0 on x86 Linux: two tracks scrolling with beat grids in a 1188 x 256 window, with audio reaching the engine. Not tested: a Pi, Mixxx 2.5, or the strip beside our own screen.
+Tested with unmodified Mixxx 2.4.0 on x86 Linux: two tracks scrolling with beat grids in a 1192 x 340 window, with audio reaching the engine. Not tested: a Pi, Mixxx 2.5, or the strip beside our own screen.
 
 ## Case
 
@@ -44,5 +61,4 @@ python case/studio.py -- out complete exploded
 
 ## Open questions
 
-1. **Isolate.** The FLX4 already has LOW, MID and HI per deck. Replacing the panel with one BASS KILL button would free space for the waves and scenes, but would drop Cut/Add, Trans/Roll and Gate/Drive.
-2. **Library view.** The waveform skin has no library. Switching between it and a full Mixxx view needs a design.
+1. **Library view.** The waveform skin has no library. Switching between it and a full Mixxx view needs a design.
