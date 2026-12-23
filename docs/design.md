@@ -59,18 +59,23 @@ Tested with unmodified Mixxx 2.4.0 on x86 Linux: two tracks scrolling with beat 
 
 ## Case
 
-`case/enclosure.scad` holds the dimensions. Its `hit_*` parts check that the main parts do not collide. Do not print it yet:
+`case/enclosure.scad` holds the dimensions. Its `hit_*` parts check that the main parts do not collide. `hit_lid` and `hit_parts` come out empty. `hit_base` comes out as four flat discs with no volume, where the Pi rests on its posts.
+
+Do not print it yet:
 
 - Screen and cooler sizes are published figures. The Pi's port positions still need checking against the official drawing.
 - The cooler's fan sits 3 to 6 mm below the screen, which may restrict its air.
 - The display cable, its power lead and plug clearances are not modelled.
 - The screen is held by tabs and the lid. Its real mounting holes are not used yet.
 
-To render, install `bpy` 5.3 and Pillow, export the `base` and `lid` parts as STL files into one folder, then:
+To render, install OpenSCAD, the Inter font (`fonts-inter` on Debian), and `bpy` 5.3 and Pillow for Python. Then, from the top of the repository:
 
 ```sh
-python case/screen.py out/screen.png
-python case/studio.py -- out complete exploded
+mkdir -p case/build
+openscad -D 'part="base"' -o case/build/base.stl case/enclosure.scad
+openscad -D 'part="lid"' -o case/build/lid.stl case/enclosure.scad
+python case/screen.py case/build/screen.png
+python case/studio.py -- case/build complete exploded
 ```
 
 ## Open questions
