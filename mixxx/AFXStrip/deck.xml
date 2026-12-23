@@ -2,6 +2,7 @@
   <WidgetGroup>
     <Layout>horizontal</Layout><SizePolicy>me,me</SizePolicy>
     <Children>
+      <WidgetGroup><Size>12f,0me</Size></WidgetGroup>
       <WidgetGroup>
         <Layout>vertical</Layout><Size>160f,0me</Size>
         <Children>

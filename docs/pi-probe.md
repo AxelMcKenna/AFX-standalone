@@ -21,7 +21,7 @@ git clone --recurse-submodules --shallow-submodules https://github.com/AxelMcKen
 cd afx-standalone
 ```
 
-Both repositories are private, so sign in to GitHub on the Pi first, for example with `gh auth login`.
+This repository is private, so sign in to GitHub on the Pi first, for example with `gh auth login`.
 
 1. Plug in the FLX4 and run `pi/probe.sh setup`. It installs packages, builds the engine, runs the 18 engine tests and the benchmark, and records the system and FLX4 details.
 2. Run `pi/probe.sh soak`. It starts the engine with the Echo scene on, then tells you how to start Mixxx and which channels to pick. Start both decks, turn on key lock, press Enter and play for 30 minutes. Plug headphones in and check that cue is independent of the master.
